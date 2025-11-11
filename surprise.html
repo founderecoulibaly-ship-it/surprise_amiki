@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title> Pour toi my Am</title>
+<style>
+    body {
+        background: #fff0f5;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        font-size: 40px;
+        color: #ff1493;
+        margin-top: 50px;
+    }
+
+    #message {
+        font-size: 26px;
+        color: #ff69b4;
+        margin: 20px auto;
+        padding: 0 20px;
+        max-width: 600px;
+        line-height: 1.4;
+        min-height: 120px;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 30px;
+        animation: fall 3s linear infinite;
+        color: red;
+    }
+
+    @keyframes fall {
+        0%   { transform: translateY(-50px); opacity: 1; }
+        100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    button {
+        font-size: 20px;
+        padding: 10px 20px;
+        margin-top: 20px;
+        border-radius: 10px;
+        background-color: #ff69b4;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #ff1493;
+    }
+</style>
+</head>
+<body>
+
+<h1>Pour toi, Amiki 💖</h1>
+<div id="message"></div>
+
+<!-- Musique avec bouton -->
+<audio id="music" loop>
+  <source src="PUT_YOUR_MUSIC_FILE_URL_HERE" type="audio/mpeg">
+</audio>
+<button onclick="document.getElementById('music').play()">🎵 Écouter la musique</button>
+
+<script>
+// Texte à afficher, restructuré pour mettre la "pause émotion"
+const message = "Amiki, je t’aime plus que tout. Tu es l’amour de ma vie, la fille que j’ai cherchée depuis toujours, mais que j’étais aveugle jusqu’à ce que je te perds mais heureuement que je te retrouve et je veux changer les choses .\n\n Maintenant, je sais que ton cœur ressent la même chose… que moi mais tu refuses de l'avouer. J'attends et je sais que tu le feras\n\nJe veux vivre chaque instant avec toi, rire, rêver et construire un bonheur qui n’appartient qu’à nous. Tes yeux me donnent un foyer, ton sourire m’inspire chaque jour, ta voix est la plus douce des mélodies. Merci d’être simplement toi — belle, , lumineuse. Je t’aime, Amiki.my Am ❤️❤️";
+let i = 0;
+const messageDiv = document.getElementById("message");
+
+function typeWriter() {
+    if (i < message.length) {
+        messageDiv.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80);
+    }
+}
+typeWriter();
+
+// Animation des cœurs
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = 20 + Math.random() * 30 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 3000);
+}
+
+setInterval(createHeart, 150);
+</script>
+
+</body>
+</html>
